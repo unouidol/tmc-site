@@ -154,24 +154,67 @@ main {
   line-height: 1.55;
 }
 
-.primary-action {
+.hero-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/*
+ * Both hero buttons share every box property; the two color schemes below
+ * change only colors, so marking the visitor's platform never moves anything.
+ * Default (no detection): Android filled, Windows outlined.
+ */
+.hero-download {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 18px;
+  min-width: 280px;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  background: var(--red);
+  background: var(--paper);
   box-shadow: 0 7px 0 var(--ink);
-  color: white;
+  color: var(--ink);
   padding: 15px 22px;
   font-weight: 850;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.primary-action:hover,
-.primary-action:focus-visible {
+.hero-download-android,
+[data-platform="windows"] .hero-download-windows {
+  background: var(--red);
+  color: white;
+}
+
+[data-platform="windows"] .hero-download-android {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.hero-download:hover,
+.hero-download:focus-visible {
   transform: translateY(3px);
   box-shadow: 0 4px 0 var(--ink);
+}
+
+.hero-unsigned-note {
+  max-width: 620px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hero-unsigned-note a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-note-break {
+  display: none;
 }
 
 .visual-guide-card {
@@ -224,10 +267,11 @@ main {
 }
 
 .hero-download-note {
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   color: var(--muted);
   font-size: 13px;
   font-weight: 750;
+  line-height: 1.5;
 }
 
 .hero-art {
@@ -710,6 +754,18 @@ footer p {
 
   .hero h1 {
     font-size: clamp(48px, 16vw, 72px);
+  }
+
+  .hero-download {
+    width: 100%;
+  }
+
+  .hero-note-separator {
+    display: none;
+  }
+
+  .hero-note-break {
+    display: inline;
   }
 
   .visual-guide-card {

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A lightweight Twitch client for live streams, chat, multi-account use, and manual Pokémon Community Game companion tools."
+      content="A lightweight Twitch client for Android and Windows: live streams, chat, multiple accounts, and the Pokémon Community Game extension, with manual PCG companion tools on Android."
     />
     <meta name="theme-color" content="#fff8ed" />
-    <title>Twitch Mini Chat</title>
+    <title>Twitch Mini Chat · Twitch client for Android and Windows</title>
     <link rel="icon" href="tmc-icon.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -33,22 +33,48 @@
             <span> made lighter.</span>
           </h1>
           <p class="hero-description">
-            Stay close to your favorite channels with live video, chat, and
-            manual companion tools designed for Pokémon Community Game.
+            Stay close to your favorite channels with live video, chat, and the
+            Pokémon Community Game extension, on Android and Windows. The
+            Android app adds manual PCG companion tools.
           </p>
-          <a
-            class="primary-action"
-            href="https://github.com/unouidol/TwitchMiniChat/releases/latest/download/TwitchMiniChat-Android-arm64-v8a.apk"
-          >
-            Download for Android
-            <span aria-hidden="true">↗</span>
-          </a>
+          <!--
+            Same targets as the Downloads cards. Both buttons are always shown,
+            in this order and at the same size; the script below only marks the
+            visitor's platform (data-platform on <html>), which swaps colors.
+          -->
+          <div class="hero-downloads">
+            <a
+              class="hero-download hero-download-android"
+              href="https://github.com/unouidol/TwitchMiniChat/releases/latest/download/TwitchMiniChat-Android-arm64-v8a.apk"
+            >
+              Download for Android
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="hero-download hero-download-windows"
+              href="https://github.com/unouidol/TwitchMiniChatDesktop/releases/latest/download/TMC-desktop-Setup.exe"
+              aria-describedby="hero-desktop-signing-notice"
+            >
+              Download for Windows
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p class="hero-download-note">
+            Android <span data-tmc-version>5.7.1</span> · Android 8.0 or later
+            <span class="hero-note-separator" aria-hidden="true">·</span>
+            <br class="hero-note-break" />
+            Windows <span data-tmc-desktop-version>1.1.2</span> · Windows 10/11 x64
+          </p>
+          <p class="hero-unsigned-note" id="hero-desktop-signing-notice">
+            The Windows package is unsigned, so Windows may warn you.
+            <a href="#desktop-signing-notice">Read the notice before installing.</a>
+          </p>
 
           <aside class="visual-guide-card" id="visual-guide" aria-label="TMC visual user guide">
             <div>
-              <p class="visual-guide-title">New to TMC?</p>
+              <p class="visual-guide-title">New to TMC on Android?</p>
               <p class="visual-guide-copy">
-                Download the illustrated guide for account setup,
+                Download the illustrated Android guide for account setup,
                 Twitch chat, PCG tools, Smart Catch, alerts, and Most Wanted.
               </p>
             </div>
@@ -61,8 +87,6 @@
               <span aria-hidden="true">↓</span>
             </a>
           </aside>
-
-          <p class="hero-download-note">Version <span data-tmc-version>5.7.1</span> · Android 8.0 or later</p>
         </div>
 
         <div class="hero-art" aria-hidden="true">
@@ -73,7 +97,7 @@
           </div>
           <div class="feature-pill feature-pill-chat">Live chat</div>
           <div class="feature-pill feature-pill-video">Live video</div>
-          <div class="feature-pill feature-pill-pcg">PCG companion</div>
+          <div class="feature-pill feature-pill-pcg">PCG extension</div>
         </div>
       </section>
 
@@ -97,7 +121,7 @@
           <div>
             <h2>Play manually, faster</h2>
             <p>
-              Quick chat shortcuts and helpful PCG information—always
+              On Android, quick chat shortcuts and helpful PCG information—always
               user-triggered.
             </p>
           </div>
@@ -155,26 +179,31 @@
         <aside class="tmc-helper" aria-label="How TMC helps with PCG">
           <div>
             <p class="eyebrow">How TMC helps</p>
-            <h3>Your manual PCG companion on Android.</h3>
+            <h3>PCG next to your chat, on Android and Windows.</h3>
           </div>
           <ul>
-            <li>Keep Twitch chat and the PCG extension together in one app.</li>
             <li>
-              Update your ball inventory and missing Pokédex entries from the
-              dedicated buttons while PCG is loaded.
+              <strong>Android and Windows:</strong> keep Twitch chat and the PCG
+              extension together in one app. On Windows, PCG can also open in a
+              separate window.
             </li>
             <li>
-              Let Smart Catch Helper suggest suitable balls available in your
-              inventory for the active spawn.
+              <strong>Android only:</strong> update your ball inventory and
+              missing Pokédex entries from the dedicated buttons while PCG is
+              loaded.
             </li>
             <li>
-              Use missing-Dex and Most Wanted alerts to notice the Pokémon that
-              matter most to you.
+              <strong>Android only:</strong> let Smart Catch Helper suggest
+              suitable balls available in your inventory for the active spawn.
+            </li>
+            <li>
+              <strong>Android only:</strong> use missing-Dex and Most Wanted
+              alerts to notice the Pokémon that matter most to you.
             </li>
           </ul>
           <p class="manual-note">
             TMC never catches automatically: every chat command or gameplay
-            action must be triggered by you, one tap at a time.
+            action must be triggered by you, one tap or click at a time.
           </p>
         </aside>
       </section>
@@ -283,6 +312,20 @@
       </footer>
     </main>
     <script>
+      /*
+       * Marks the visitor's platform so the hero can color its matching
+       * download button. Only colors change: both buttons always stay
+       * visible, in the same order and size, so a failed or missing
+       * detection leaves the default layout untouched.
+       */
+      (function () {
+        try {
+          var ua = typeof navigator !== "undefined" && navigator && navigator.userAgent ? navigator.userAgent : "";
+          var platform = /Android/i.test(ua) ? "android" : /Windows NT/i.test(ua) ? "windows" : "";
+          if (platform) document.documentElement.setAttribute("data-platform", platform);
+        } catch (e) {}
+      })();
+
       /*
        * Keeps every version label in sync with the latest published GitHub
        * release, so the site needs no redeploy when a new version ships.

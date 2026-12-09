@@ -19,6 +19,12 @@ The Windows package is unsigned. Its notice stays visible next to the download
 button and does not recommend disabling Windows protections. Revisit that notice
 when signing is introduced. Checksums verify downloaded bytes, not publisher identity.
 
+The hero offers both downloads, with the same targets as the cards, and repeats both
+fallback versions and a short unsigned-package note for Windows. A small script sets
+`data-platform="android"` or `"windows"` on `<html>` from the user agent, and the
+stylesheet only swaps the two hero buttons' colors: both stay visible, in the same order
+and size, so a failed detection changes nothing but which button is filled (Android).
+
 Run `node --test tests/releases.test.cjs` (Node 24) for isolated platform metadata,
 failure/fallback and permanent-link checks. Tests substitute HTTP and do not query GitHub.
 
